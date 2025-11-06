@@ -1,0 +1,33 @@
+{
+  "language": "Magyar",
+  "commands": {
+    "help": {
+      "command": "/súgó",
+      "description": "Megjeleníti a lehetséges parancsok listáját"
+    },
+    "exit": {
+      "command": "/kilépés",
+      "description": "Kilép a programból"
+    },
+    "history": {
+      "command": "/csevegések",
+      "description": "Megjeleníti a korábbi csevegések listáját"
+    },
+    "delete": {
+      "command": "/törlés",
+      "description": "Törli az aktuális csevegést"
+    },
+    "new": {
+      "command": "/új",
+      "description": "Új csevegést indít"
+    },
+    "language": {
+      "command": "/nyelv",
+      "description": "Megjeleníti a lehetséges nyelvek listáját"
+    },
+    "multiline": {
+      "command": "//",
+      "description": "Több soros bevitel megkezdése / befejezése"
+    }
+  }
+}
