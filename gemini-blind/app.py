@@ -5,7 +5,7 @@ import uuid
 
 from pynput import keyboard
 
-from util import load_json, save_json, KeyReader
+from util import prnt, load_json, save_json, KeyReader
 from chat import list_chats, Chat
 
 CONFIG_ROOT = "./config"
@@ -75,7 +75,7 @@ class App:
             return
 
         while True:
-            print(self.text("introduction"))
+            prnt(self.text("introduction"))
             user_input = input().strip()
             cmd = self._get_command(user_input)
             if "exit" == cmd:
@@ -89,22 +89,22 @@ class App:
             break
 
     def greetings(self):
-        print(self.text("greetings").format(self._user))
+        prnt(self.text("greetings").format(self._user))
 
     def bye(self):
-        print(self.text("bye"))
+        prnt(self.text("bye"))
         sys.exit(0)
 
     def _help(self):
         for item in self._commands.values():
-            print(f"{item['command']}: {item['description']}")
-        print()
+            prnt(f"{item['command']}: {item['description']}")
+        prnt()
 
     def _unknown(self):
-        print(self.text("unknown"))
+        prnt(self.text("unknown"))
 
     def _multiline(self):
-        print(self.text("multilineStarted"))
+        prnt(self.text("multilineStarted"))
         inputs = list()
         while True:
             user_input = input().strip()
@@ -112,7 +112,7 @@ class App:
             if "multiline" == cmd:
                 break
             inputs.append(user_input)
-        print(self.text("multilineEnded"))
+        prnt(self.text("multilineEnded"))
         return "\n".join(inputs)
 
     def _choose(self, items, label="label"):
@@ -120,9 +120,9 @@ class App:
         inputs = list()
         reader = KeyReader()
 
-        print(self.text("chooseStarted"))
+        prnt(self.text("chooseStarted"))
         for i, item in enumerate(items):
-            print(f"{i}: {item[label]}")
+            prnt(f"{i}: {item[label]}")
             while True:
                 key = reader.read_key()
                 if isinstance(key, keyboard.Key):
@@ -132,9 +132,8 @@ class App:
                         break
                     elif "backspace" == key.name:
                         if len(inputs) > 0:
-                            inputs = inputs.pop()
+                            inputs.pop()
                     elif "enter" == key.name:
-                        input()
                         if len(inputs) == 0:
                             return item
                         else:
@@ -143,7 +142,7 @@ class App:
                 elif isinstance(key, keyboard.KeyCode) and key.char in numbers:
                     inputs.append(key.char)
 
-        print(self.text("chooseEnded"))
+        prnt(self.text("chooseEnded"))
         while True:
             key = reader.read_key()
             if isinstance(key, keyboard.Key):
@@ -151,9 +150,8 @@ class App:
                     return None
                 elif "backspace" == key.name:
                     if len(inputs) > 0:
-                        inputs = inputs.pop()
+                        inputs.pop()
                 elif "enter" == key.name:
-                    input()
                     if len(inputs) == 0:
                         return item
                     else:
@@ -166,49 +164,49 @@ class App:
         try:
             language = self._choose(self.languages)
             if language is None:
-                print(self.text("languageChangeCancel"))
+                prnt(self.text("languageChangeCancel"))
             else:
-                print(self.text("languageChangeBefore"))
+                prnt(self.text("languageChangeBefore"))
                 self._language = language["key"]
                 self._commands = self._load_commands()
                 self._texts = self._load_texts()
                 self._save_configs()
-                print(self.text("languageChangeAfter"))
+                prnt(self.text("languageChangeAfter"))
         except Exception as e:
-            print(self.text("changeLanguageError"))
+            prnt(self.text("changeLanguageError"))
 
     def _change_chat(self):
         try:
             c = self._choose(list_chats())
             if c is None:
-                print(self.text("chatChangeCancel"))
+                prnt(self.text("chatChangeCancel"))
             else:
                 self._chat = Chat(self, c["key"])
-                print(self.text("chatChangeBefore").format(c["label"]))
+                prnt(self.text("chatChangeBefore").format(c["label"]))
                 user_input = input().strip()
                 if self.text("confirm") == user_input:
                     txt = self._chat.get_text()
-                    print(txt.format(user=self._user, model="Gemini"))
-                    print(self.text("chatChangeAfter"))
+                    prnt(txt.format(user=self._user, model="Gemini"))
+                    prnt(self.text("chatChangeAfter"))
         except Exception as e:
-            print(self.text("changeChatError"))
+            prnt(self.text("changeChatError"))
 
     def _new_chat(self):
         self._chat = Chat(self)
-        print(self.text("newChatAfter"))
+        prnt(self.text("newChatAfter"))
 
     def _delete_chat(self):
         try:
-            print(self.text("chatDeleteBefore"))
+            prnt(self.text("chatDeleteBefore"))
             user_input = input().strip()
             if self.text("confirm") == user_input:
                 self._chat.delete()
-                print(self.text("chatDeleteAfter"))
+                prnt(self.text("chatDeleteAfter"))
                 self._new_chat()
             else:
-                print(self.text("chatDeleteCancel"))
+                prnt(self.text("chatDeleteCancel"))
         except Exception as e:
-            print(self.text("changeDeleteError"))
+            prnt(self.text("changeDeleteError"))
 
     def chat_system_instruction(self):
         return self.text("systemInstruction")
@@ -247,4 +245,4 @@ class App:
 
             if cmd is None and len(user_input) > 0:
                 answer = self._chat.step(user_input)
-                print(answer)
+                prnt(answer)

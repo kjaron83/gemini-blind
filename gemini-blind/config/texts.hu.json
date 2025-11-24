@@ -22,6 +22,6 @@
   "newChatAfter": "# Új csevegést indítottál.",
   "chatDeleteBefore": "# Biztos törölni szeretnéd a jelenlegi csevegést? Írd be az \"igen\" szót idézőjelek nélkül a folytatáshoz. Üss entert a továbblépéshez.",
   "chatDeleteAfter": "# Törölted a csevegést.",
-  "chatChangeCancel": "# Elvetetted a csevegés törlését.",
+  "chatDeleteCancel": "# Elvetetted a csevegés törlését.",
   "chatDeleteError": "# Nem sikerült töröli a csevegést."
 }
