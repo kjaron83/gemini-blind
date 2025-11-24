@@ -2,32 +2,32 @@
   "language": "Magyar",
   "commands": {
     "help": {
-      "command": "/súgó",
-      "description": "Megjeleníti a lehetséges parancsok listáját"
+      "command": "/s\u00fag\u00f3",
+      "description": "Megjelen\u00edti a lehets\u00e9ges parancsok list\u00e1j\u00e1t"
     },
     "exit": {
-      "command": "/kilépés",
-      "description": "Kilép a programból"
+      "command": "/kil\u00e9p\u00e9s",
+      "description": "Kil\u00e9p a programb\u00f3l"
     },
     "history": {
-      "command": "/csevegések",
-      "description": "Megjeleníti a korábbi csevegések listáját"
+      "command": "/cseveg\u00e9sek",
+      "description": "Megjelen\u00edti a kor\u00e1bbi cseveg\u00e9sek list\u00e1j\u00e1t"
     },
     "delete": {
-      "command": "/törlés",
-      "description": "Törli az aktuális csevegést"
+      "command": "/t\u00f6rl\u00e9s",
+      "description": "T\u00f6rli az aktu\u00e1lis cseveg\u00e9st"
     },
     "new": {
-      "command": "/új",
-      "description": "Új csevegést indít"
+      "command": "/\u00faj",
+      "description": "\u00daj cseveg\u00e9st ind\u00edt"
     },
     "language": {
       "command": "/nyelv",
-      "description": "Megjeleníti a lehetséges nyelvek listáját"
+      "description": "Megjelen\u00edti a lehets\u00e9ges nyelvek list\u00e1j\u00e1t"
     },
     "multiline": {
       "command": "//",
-      "description": "Több soros bevitel megkezdése / befejezése"
+      "description": "T\u00f6bb soros bevitel megkezd\u00e9se / befejez\u00e9se"
     }
   }
 }
