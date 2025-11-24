@@ -162,7 +162,7 @@ class App:
 
     def _change_language(self):
         try:
-            language = self._choose(self.languages)
+            language = self._choose(self._languages)
             if language is None:
                 prnt(self.text("languageChangeCancel"))
             else:
